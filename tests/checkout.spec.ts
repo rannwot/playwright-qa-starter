@@ -33,6 +33,7 @@ test.describe('Checkout', () => {
 
     expect(await loggedInInventory.cartCount()).toBe(3);
     await loggedInInventory.openCart();
+    await cartPage.waitUntilLoaded();
     expect(await cartPage.itemCount()).toBe(3);
 
     await cartPage.proceedToCheckout();

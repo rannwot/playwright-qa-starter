@@ -18,10 +18,12 @@ export class CartPage {
   }
 
   async itemCount(): Promise<number> {
+    await this.waitUntilLoaded();
     return this.items.count();
   }
 
   async itemNameList(): Promise<string[]> {
+    await this.waitUntilLoaded();
     return this.itemNames.allTextContents();
   }
 
